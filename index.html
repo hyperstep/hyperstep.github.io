@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HyperStep - 基于NeXtep移植并针对HyperOS 1~4适配的侧屏工作区LSPosed模块">
+    <meta name="theme-color" content="#FF6B35">
+    <title>HyperStep - HyperOS 侧屏工作区</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --md-sys-color-primary: #FF6B35;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-primary-container: #FFDAC8;
+            --md-sys-color-on-primary-container: #7A2D00;
+            --md-sys-color-secondary: #625B71;
+            --md-sys-color-on-secondary: #FFFFFF;
+            --md-sys-color-secondary-container: #E8DEF8;
+            --md-sys-color-on-secondary-container: #1D192B;
+            --md-sys-color-tertiary: #7D5C30;
+            --md-sys-color-on-tertiary: #FFFFFF;
+            --md-sys-color-tertiary-container: #FFDDB3;
+            --md-sys-color-on-tertiary-container: #2D1A00;
+            --md-sys-color-error: #BA1A1A;
+            --md-sys-color-on-error: #FFFFFF;
+            --md-sys-color-error-container: #FFDAD6;
+            --md-sys-color-on-error-container: #410002;
+            --md-sys-color-background: #FFFBFE;
+            --md-sys-color-on-background: #1D1B1F;
+            --md-sys-color-surface: #FFFBFE;
+            --md-sys-color-on-surface: #1D1B1F;
+            --md-sys-color-surface-variant: #E7E0EC;
+            --md-sys-color-on-surface-variant: #49454F;
+            --md-sys-color-outline: #79747E;
+            --md-sys-color-outline-variant: #CAC4D0;
+            --md-sys-color-shadow: #000000;
+            --md-sys-color-scrim: #000000;
+            --md-sys-color-inverse-surface: #333034;
+            --md-sys-color-inverse-on-surface: #F5F0F4;
+            --md-sys-color-inverse-primary: #FFB391;
+
+            --md-sys-elevation-level0: 0dp;
+            --md-sys-elevation-level1: 4dp;
+            --md-sys-elevation-level2: 8dp;
+            --md-sys-elevation-level3: 12dp;
+            --md-sys-elevation-level4: 16dp;
+            --md-sys-elevation-level5: 24dp;
+
+            --md-sys-shape-corner-none: 0px;
+            --md-sys-shape-corner-extra-small: 4px;
+            --md-sys-shape-corner-small: 8px;
+            --md-sys-shape-corner-medium: 12px;
+            --md-sys-shape-corner-large: 16px;
+            --md-sys-shape-corner-extra-large: 28px;
+            --md-sys-shape-corner-full: 9999px;
+
+            --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+            --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+            --md-sys-motion-easing-decelerated: cubic-bezier(0, 0, 0.2, 1);
+            --md-sys-motion-easing-accelerated: cubic-bezier(0.4, 0, 1, 1);
+
+            --md-sys-typescale-display-large: 57px / 64px;
+            --md-sys-typescale-display-medium: 45px / 52px;
+            --md-sys-typescale-display-small: 36px / 44px;
+            --md-sys-typescale-headline-large: 32px / 40px;
+            --md-sys-typescale-headline-medium: 28px / 36px;
+            --md-sys-typescale-headline-small: 24px / 32px;
+            --md-sys-typescale-title-large: 22px / 28px;
+            --md-sys-typescale-title-medium: 16px / 24px;
+            --md-sys-typescale-title-small: 14px / 20px;
+            --md-sys-typescale-body-large: 16px / 24px;
+            --md-sys-typescale-body-medium: 14px / 20px;
+            --md-sys-typescale-body-small: 12px / 16px;
+            --md-sys-typescale-label-large: 14px / 20px;
+            --md-sys-typescale-label-medium: 12px / 16px;
+            --md-sys-typescale-label-small: 11px / 16px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --md-sys-color-primary: #FFB391;
+                --md-sys-color-on-primary: #3D1600;
+                --md-sys-color-primary-container: #5D2A00;
+                --md-sys-color-on-primary-container: #FFDAC8;
+                --md-sys-color-secondary: #CCC2DC;
+                --md-sys-color-on-secondary: #332D41;
+                --md-sys-color-secondary-container: #4A4458;
+                --md-sys-color-on-secondary-container: #E8DEF8;
+                --md-sys-color-tertiary: #FFB878;
+                --md-sys-color-on-tertiary: #2D1A00;
+                --md-sys-color-tertiary-container: #442E00;
+                --md-sys-color-on-tertiary-container: #FFDDB3;
+                --md-sys-color-error: #FFB4AB;
+                --md-sys-color-on-error: #690005;
+                --md-sys-color-error-container: #93000A;
+                --md-sys-color-on-error-container: #FFDAD6;
+                --md-sys-color-background: #1D1B1F;
+                --md-sys-color-on-background: #E6E1E5;
+                --md-sys-color-surface: #1D1B1F;
+                --md-sys-color-on-surface: #E6E1E5;
+                --md-sys-color-surface-variant: #49454F;
+                --md-sys-color-on-surface-variant: #CAC4D0;
+                --md-sys-color-outline: #938F99;
+                --md-sys-color-outline-variant: #49454F;
+                --md-sys-color-shadow: #000000;
+                --md-sys-color-scrim: #000000;
+                --md-sys-color-inverse-surface: #E6E1E5;
+                --md-sys-color-inverse-on-surface: #333034;
+                --md-sys-color-inverse-primary: #FF6B35;
+            }
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--md-sys-color-background);
+            color: var(--md-sys-color-on-background);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top App Bar */
+        .top-app-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--md-sys-color-surface);
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
+            backdrop-filter: blur(8px);
+            background-color: color-mix(in srgb, var(--md-sys-color-surface) 90%, transparent);
+        }
+
+        .top-app-bar__content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .top-app-bar__title {
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 28px;
+            color: var(--md-sys-color-on-surface);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-app-bar__logo {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--md-sys-shape-corner-medium);
+            background: linear-gradient(135deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--md-sys-color-on-primary);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .top-app-bar__actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .hero__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            background-color: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            border-radius: var(--md-sys-shape-corner-full);
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero__badge .material-symbols-outlined {
+            font-size: 14px;
+        }
+
+        .hero__title {
+            font-size: 57px;
+            font-weight: 400;
+            line-height: 64px;
+            letter-spacing: -0.25px;
+            color: var(--md-sys-color-on-surface);
+            margin-bottom: 16px;
+        }
+
+        .hero__subtitle {
+            font-size: 22px;
+            font-weight: 400;
+            line-height: 28px;
+            color: var(--md-sys-color-on-surface-variant);
+            max-width: 720px;
+            margin: 0 auto 32px;
+        }
+
+        .hero__actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: var(--md-sys-shape-corner-full);
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 20px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s var(--md-sys-motion-easing-standard);
+            white-space: nowrap;
+        }
+
+        .btn .material-symbols-outlined {
+            font-size: 20px;
+        }
+
+        .btn--primary {
+            background-color: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+        }
+
+        .btn--primary:hover {
+            background-color: color-mix(in srgb, var(--md-sys-color-primary) 90%, black);
+            box-shadow: 0 4px 12px color-mix(in srgb, var(--md-sys-color-primary) 40%, transparent);
+            transform: translateY(-2px);
+        }
+
+        .btn--primary:active {
+            transform: translateY(0);
+        }
+
+        .btn--secondary {
+            background-color: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+            border: 1px solid var(--md-sys-color-outline-variant);
+        }
+
+        .btn--secondary:hover {
+            background-color: color-mix(in srgb, var(--md-sys-color-secondary-container) 90%, black);
+            border-color: var(--md-sys-color-outline);
+        }
+
+        .btn--tertiary {
+            background-color: transparent;
+            color: var(--md-sys-color-primary);
+            border: 1px solid var(--md-sys-color-primary);
+        }
+
+        .btn--tertiary:hover {
+            background-color: var(--md-sys-color-primary-container);
+        }
+
+        .btn--icon-only {
+            padding: 10px;
+        }
+
+        .btn--large {
+            padding: 16px 32px;
+            font-size: 16px;
+            line-height: 24px;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 64px;
+        }
+
+        .section__header {
+            margin-bottom: 32px;
+        }
+
+        .section__title {
+            font-size: 28px;
+            font-weight: 500;
+            line-height: 36px;
+            color: var(--md-sys-color-on-surface);
+            margin-bottom: 8px;
+        }
+
+        .section__description {
+            font-size: 16px;
+            line-height: 24px;
+            color: var(--md-sys-color-on-surface-variant);
+            max-width: 720px;
+        }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background-color: var(--md-sys-color-surface);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: var(--md-sys-shape-corner-large);
+            padding: 24px;
+            transition: all 0.2s var(--md-sys-motion-easing-standard);
+        }
+
+        .feature-card:hover {
+            border-color: var(--md-sys-color-outline);
+            box-shadow: 0 8px 24px color-mix(in srgb, var(--md-sys-color-shadow) 12%, transparent);
+            transform: translateY(-4px);
+        }
+
+        .feature-card__icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--md-sys-shape-corner-medium);
+            background-color: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .feature-card__icon .material-symbols-outlined {
+            font-size: 24px;
+        }
+
+        .feature-card__title {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 24px;
+            color: var(--md-sys-color-on-surface);
+            margin-bottom: 8px;
+        }
+
+        .feature-card__description {
+            font-size: 14px;
+            line-height: 20px;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+
+        /* Info Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .info-card {
+            background-color: var(--md-sys-color-surface);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: var(--md-sys-shape-corner-large);
+            padding: 24px;
+        }
+
+        .info-card__title {
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 20px;
+            color: var(--md-sys-color-on-surface-variant);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .info-card__list {
+            list-style: none;
+        }
+
+        .info-card__item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            font-size: 14px;
+            line-height: 20px;
+            color: var(--md-sys-color-on-surface);
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
+        }
+
+        .info-card__item:last-child {
+            border-bottom: none;
+        }
+
+        .info-card__item .material-symbols-outlined {
+            font-size: 20px;
+            color: var(--md-sys-color-primary);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .info-card__item strong {
+            font-weight: 500;
+            color: var(--md-sys-color-on-surface);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--md-sys-color-surface);
+            border-top: 1px solid var(--md-sys-color-outline-variant);
+            padding: 40px 24px;
+            margin-top: auto;
+        }
+
+        .footer__content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .footer__copyright {
+            font-size: 14px;
+            line-height: 20px;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+
+        .footer__links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer__link {
+            font-size: 14px;
+            line-height: 20px;
+            color: var(--md-sys-color-on-surface-variant);
+            text-decoration: none;
+            transition: color 0.2s var(--md-sys-motion-easing-standard);
+        }
+
+        .footer__link:hover {
+            color: var(--md-sys-color-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero__title {
+                font-size: 45px;
+                line-height: 52px;
+            }
+
+            .hero__subtitle {
+                font-size: 18px;
+                line-height: 26px;
+            }
+
+            .top-app-bar__content {
+                padding: 10px 16px;
+            }
+
+            main {
+                padding: 32px 16px;
+            }
+
+            .section__title {
+                font-size: 24px;
+                line-height: 32px;
+            }
+
+            .footer__content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero__actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+
+        /* Focus styles for accessibility */
+        .btn:focus-visible,
+        .footer__link:focus-visible,
+        .top-app-bar__title:focus-visible {
+            outline: 2px solid var(--md-sys-color-primary);
+            outline-offset: 2px;
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* High contrast mode */
+        @media (prefers-contrast: high) {
+            :root {
+                --md-sys-color-outline: var(--md-sys-color-on-surface);
+                --md-sys-color-outline-variant: var(--md-sys-color-on-surface);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top App Bar -->
+    <header class="top-app-bar" role="banner">
+        <div class="top-app-bar__content">
+            <h1 class="top-app-bar__title">
+                <span class="top-app-bar__logo" aria-hidden="true">H</span>
+                HyperStep
+            </h1>
+            <nav class="top-app-bar__actions" aria-label="主要导航">
+                <a href="#features" class="btn btn--tertiary btn--icon-only" aria-label="功能特性">
+                    <span class="material-symbols-outlined" aria-hidden="true">apps</span>
+                </a>
+                <a href="#info" class="btn btn--tertiary btn--icon-only" aria-label="项目信息">
+                    <span class="material-symbols-outlined" aria-hidden="true">info</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main role="main">
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-title">
+            <span class="hero__badge">
+                <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+                LSPosed 模块 · HyperOS 1~4 适配
+            </span>
+            <h1 id="hero-title" class="hero__title">HyperStep</h1>
+            <p class="hero__subtitle">
+                基于 NeXtep 移植，针对 HyperOS 1~4 适配的侧屏工作区 LSPosed 模块，设置界面采用 Miuix 风格设计。
+            </p>
+            <div class="hero__actions">
+                <a href="https://github.com/hyperstep/HyperStep" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--large">
+                    <span class="material-symbols-outlined" aria-hidden="true">code</span>
+                    GitHub 主页
+                </a>
+                <a href="https://github.com/lujinxin/NeXtep" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--large">
+                    <span class="material-symbols-outlined" aria-hidden="true">source</span>
+                    上游仓库
+                </a>
+                <a href="https://github.com/hyperstep/HyperStep/docs/BUILDING.md" target="_blank" rel="noopener noreferrer" class="btn btn--tertiary btn--large">
+                    <span class="material-symbols-outlined" aria-hidden="true">build</span>
+                    快速编译
+                </a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="section" aria-labelledby="features-title">
+            <header class="section__header">
+                <h2 id="features-title" class="section__title">核心特性</h2>
+                <p class="section__description">
+                    继承自 NeXtep 的强大工作区引擎，并针对 HyperOS 系统深度优化适配
+                </p>
+            </header>
+            <div class="features-grid">
+                <article class="feature-card">
+                    <div class="feature-card__icon" aria-hidden="true">
+                        <span class="material-symbols-outlined">view_in_ar</span>
+                    </div>
+                    <h3 class="feature-card__title">侧屏工作区</h3>
+                    <p class="feature-card__description">
+                        一个主窗口 + 三个小窗的多任务布局，支持拖拽调整窗口大小与位置，实现真正的分屏多任务体验
+                    </p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-card__icon" aria-hidden="true">
+                        <span class="material-symbols-outlined">gesture</span>
+                    </div>
+                    <h3 class="feature-card__title">丰富手势交互</h3>
+                    <p class="feature-card__description">
+                        支持状态栏触发手势、四指捏合手势、游戏场景手势屏蔽等多种直观的交互方式
+                    </p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-card__icon" aria-hidden="true">
+                        <span class="material-symbols-outlined">palette</span>
+                    </div>
+                    <h3 class="feature-card__title">Miuix 风格设置</h3>
+                    <p class="feature-card__description">
+                        采用 Miuix 设计语言的设置界面，支持跟随系统主题、季节性图标主题（自动·春/夏/秋/冬）
+                    </p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-card__icon" aria-hidden="true">
+                        <span class="material-symbols-outlined">security</span>
+                    </div>
+                    <h3 class="feature-card__title">模块安全开关</h3>
+                    <p class="feature-card__description">
+                        一键开启/关闭模块功能，关闭后防止 Hook 注入系统界面，保障系统稳定性与安全性
+                    </p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-card__icon" aria-hidden="true">
+                        <span class="material-symbols-outlined">memory</span>
+                    </div>
+                    <h3 class="feature-card__title">系统监控组件</h3>
+                    <p class="feature-card__description">
+                        桌面顶部实时显示网速、内存、CPU频率、电池温度、存储空间等系统状态信息
+                    </p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-card__icon" aria-hidden="true">
+                        <span class="material-symbols-outlined">extension</span>
+                    </div>
+                    <h3 class="feature-card__title">控制中心快捷开关</h3>
+                    <p class="feature-card__description">
+                        支持添加 HyperStep 快捷开关到系统控制中心，快速切换工作区开启状态
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section id="info" class="section" aria-labelledby="info-title">
+            <header class="section__header">
+                <h2 id="info-title" class="section__title">项目信息</h2>
+                <p class="section__description">兼容性要求、构建环境与许可证信息</p>
+            </header>
+            <div class="info-grid">
+                <article class="info-card">
+                    <h3 class="info-card__title">兼容性要求</h3>
+                    <ul class="info-card__list">
+                        <li class="info-card__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">android</span>
+                            <span><strong>Android:</strong> 14 (API 34) 或更高版本</span>
+                        </li>
+                        <li class="info-card__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">phone_android</span>
+                            <span><strong>系统:</strong> HyperOS 1 / 2 / 3 / 4</span>
+                        </li>
+                        <li class="info-card__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">security</span>
+                            <span><strong>Root:</strong> KernelSU / Magisk + Zygisk</span>
+                        </li>
+                        <li class="info-card__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">extension</span>
+                            <span><strong>框架:</strong> LSPosed (现代 libxposed API)</span>
+                        </li>
+                    </ul>
+                </article>
+                <article class="info-card">
+                    <h3 class="info-card__title">构建环境</h3>
+                    <ul class="info-card__list">
+                        <li class="info-card__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">code</span>
+                            <span><strong>Android SDK:</strong> 35</span>
+                        </li>
+                        <li class="info-card__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">coffee</span>
+                            <span><strong>JDK:</strong> 17</span>
+                        </li>
+                        <li class="info-card__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">build</span>
+                            <span><strong>Gradle:</strong> 8.9</span>
+                        </li>
+                        <li class="info-card__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">widgets</span>
+                            <span><strong>AGP:</strong> 8.7.3</span>
+                        </li>
+                    </ul>
+                </article>
+                <article class="info-card">
+                    <h3 class="info-card__title">许可证与致谢</h3>
+                    <ul class="info-card__list">
+                        <li class="info-card__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">description</span>
+                            <span><strong>许可证:</strong> Apache License 2.0</span>
+                        </li>
+                        <li class="info-card__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">source</span>
+                            <span><strong>上游:</strong> NeXtep (Copyright 2026 lujinxin)</span>
+                        </li>
+                        <li class="info-card__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">library_books</span>
+                            <span><strong>第三方:</strong> libxposed API, AndroidX, Material Components, lunar-java</span>
+                        </li>
+                        <li class="info-card__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">image</span>
+                            <span><strong>图标:</strong> HyperStep 自绘，未沿用上游素材</span>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Build Command -->
+        <section class="section" aria-labelledby="build-title">
+            <header class="section__header">
+                <h2 id="build-title" class="section__title">快速开始构建</h2>
+                <p class="section__description">克隆仓库并使用 Gradle Wrapper 构建调试版 APK</p>
+            </header>
+            <div style="background-color: var(--md-sys-color-surface-container-highest, var(--md-sys-color-surface-variant)); border-radius: var(--md-sys-shape-corner-large); padding: 24px; overflow-x: auto;">
+                <pre style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.8; color: var(--md-sys-color-on-surface-variant); margin: 0;"><code>git clone https://github.com/hyperstep/HyperStep.git
+cd HyperStep
+./gradlew :app:assembleDebug</code></pre>
+            </div>
+            <p style="margin-top: 16px; font-size: 14px; color: var(--md-sys-color-on-surface-variant);">
+                详细构建说明请参考 <a href="https://github.com/hyperstep/HyperStep/docs/BUILDING.md" target="_blank" rel="noopener noreferrer" style="color: var(--md-sys-color-primary); text-decoration: underline;">BUILDING.md</a>
+            </p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer role="contentinfo">
+        <div class="footer__content">
+            <p class="footer__copyright">
+                HyperStep · 基于 <a href="https://github.com/lujinxin/NeXtep" target="_blank" rel="noopener noreferrer" class="footer__link">NeXtep</a> 移植适配 · Apache License 2.0
+            </p>
+            <nav class="footer__links" aria-label="页脚链接">
+                <a href="https://github.com/hyperstep/HyperStep" target="_blank" rel="noopener noreferrer" class="footer__link">GitHub 仓库</a>
+                <a href="https://github.com/hyperstep/HyperStep/issues" target="_blank" rel="noopener noreferrer" class="footer__link">问题反馈</a>
+                <a href="https://github.com/hyperstep/HyperStep/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="footer__link">许可证</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
